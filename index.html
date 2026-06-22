@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano de Crescimento Instagram — Menezes Costa Advogados</title>
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --pink: #e1306c; --purple: #833ab4; --gold: #e2b96a;
+  --navy: #1a1a2e; --dark: #16213e; --green: #22c55e;
+  --orange: #f97316; --blue: #3b82f6; --red: #ef4444;
+  --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0;
+  --text: #1a1a2e; --muted: #64748b; --faint: #94a3b8;
+}
+html { scroll-behavior: smooth; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.5; }
+
+/* ===== LAYOUT ===== */
+.page-wrap { display: flex; min-height: 100vh; }
+.sidebar { width: 240px; background: var(--navy); color: #fff; position: fixed; top: 0; left: 0; height: 100vh; overflow-y: auto; z-index: 100; flex-shrink: 0; }
+.main { margin-left: 240px; flex: 1; padding: 32px; max-width: 1100px; }
+
+/* ===== SIDEBAR ===== */
+.sidebar-logo { padding: 24px 20px 16px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.sidebar-logo h1 { font-size: 13px; font-weight: 800; color: var(--gold); line-height: 1.3; }
+.sidebar-logo p { font-size: 11px; color: rgba(255,255,255,.55); margin-top: 4px; }
+.sidebar-nav { padding: 12px 0; }
+.nav-section { padding: 8px 20px 4px; font-size: 10px; font-weight: 700; color: rgba(255,255,255,.35); text-transform: uppercase; letter-spacing: .8px; }
+.nav-link { display: flex; align-items: center; gap: 10px; padding: 9px 20px; font-size: 13px; color: rgba(255,255,255,.75); text-decoration: none; border-left: 3px solid transparent; transition: all .15s; cursor: pointer; }
+.nav-link:hover { background: rgba(255,255,255,.07); color: #fff; border-left-color: var(--gold); }
+.nav-link.active { background: rgba(226,185,106,.12); color: var(--gold); border-left-color: var(--gold); }
+.nav-link .icon { font-size: 15px; }
+.sidebar-footer { padding: 16px 20px; border-top: 1px solid rgba(255,255,255,.1); font-size: 11px; color: rgba(255,255,255,.35); }
+
+/* ===== SECTIONS ===== */
+.section { display: none; }
+.section.active { display: block; }
+
+/* ===== PAGE HEADER ===== */
+.page-header { background: linear-gradient(135deg, var(--navy), #2d1b69, #9d174d); border-radius: 16px; padding: 28px 32px; margin-bottom: 28px; color: #fff; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; }
+.ph-title { font-size: 22px; font-weight: 800; line-height: 1.2; }
+.ph-sub { font-size: 13px; opacity: .75; margin-top: 4px; }
+.ph-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+.badge { background: rgba(255,255,255,.18); border-radius: 20px; padding: 5px 14px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+
+/* ===== SECTION TITLE ===== */
+.section-title { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; margin: 24px 0 12px; display: flex; align-items: center; gap: 8px; }
+.section-title::after { content:''; flex:1; height:1px; background: var(--border); }
+
+/* ===== KPI GRID ===== */
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; text-align: center; }
+.kpi .val { font-size: 26px; font-weight: 800; }
+.kpi .lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.kpi .sub { font-size: 11px; color: var(--faint); margin-top: 1px; }
+
+/* ===== GRID LAYOUTS ===== */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+
+/* ===== CARD ===== */
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+.card.t-purple { border-top: 3px solid var(--purple); }
+.card.t-pink { border-top: 3px solid var(--pink); }
+.card.t-blue { border-top: 3px solid var(--blue); }
+.card.t-green { border-top: 3px solid var(--green); }
+.card.t-orange { border-top: 3px solid var(--orange); }
+.card.t-gold { border-top: 3px solid var(--gold); }
+.card-icon { font-size: 24px; margin-bottom: 10px; }
+.card-title { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+.card-item { font-size: 12px; color: var(--muted); padding: 5px 0; border-bottom: 1px dashed var(--border); line-height: 1.5; }
+.card-item:last-child { border: none; }
+.card-item strong { color: var(--text); }
+
+/* ===== ALERT ===== */
+.alert { border-left: 4px solid; border-radius: 0 10px 10px 0; padding: 14px 18px; margin-bottom: 16px; }
+.alert.purple { background: #f5f3ff; border-color: var(--purple); }
+.alert.pink { background: #fff1f2; border-color: var(--pink); }
+.alert.green { background: #f0fdf4; border-color: var(--green); }
+.alert.orange { background: #fffbeb; border-color: var(--orange); }
+.alert.blue { background: #eff6ff; border-color: var(--blue); }
+.alert.gold { background: #fefce8; border-color: var(--gold); }
+.alert-title { font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+.alert p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+/* ===== ROADMAP ===== */
+.roadmap { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 20px; }
+.rm { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 10px; text-align: center; }
+.rm.current { border: 2px solid var(--purple); box-shadow: 0 0 0 3px rgba(131,58,180,.1); }
+.rm-label { font-size: 11px; font-weight: 800; color: var(--purple); margin-bottom: 6px; }
+.rm-val { font-size: 18px; font-weight: 800; }
+.rm-sub { font-size: 10px; color: var(--muted); margin-top: 1px; margin-bottom: 8px; }
+.rm-chip { display: block; margin: 2px auto; font-size: 10px; font-weight: 600; border-radius: 4px; padding: 2px 5px; }
+.chip-r { background: #fef3c7; color: #92400e; }
+.chip-s { background: #ede9fe; color: #5b21b6; }
+.chip-c { background: #dbeafe; color: #1e40af; }
+.phase { font-size: 10px; font-weight: 700; border-radius: 4px; padding: 2px 6px; margin-top: 8px; display: inline-block; }
+.p1 { background: #dbeafe; color: #1e40af; }
+.p2 { background: #d1fae5; color: #065f46; }
+.p3 { background: #fef3c7; color: #92400e; }
+
+/* ===== BAR CHART ===== */
+.bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.bar-lbl { width: 150px; font-size: 12px; text-align: right; color: var(--muted); flex-shrink: 0; }
+.bar-track { flex: 1; height: 22px; background: var(--bg); border-radius: 5px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 5px; display: flex; align-items: center; padding-left: 8px; font-size: 11px; font-weight: 700; color: #fff; min-width: 30px; }
+.bar-val { font-size: 12px; font-weight: 700; margin-left: 8px; flex-shrink: 0; }
+
+/* ===== CONTENT PILLAR ===== */
+.pillar { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 10px; display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; align-items: start; }
+.pillar-num { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; flex-shrink: 0; }
+.pillar-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.pillar-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.pillar-ex { font-size: 11px; color: var(--faint); margin-top: 4px; font-style: italic; }
+.pct-badge { font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 12px; white-space: nowrap; }
+
+/* ===== TABLE ===== */
+.data-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 16px; }
+.data-table th { background: var(--bg); padding: 10px 12px; text-align: left; font-weight: 700; border: 1px solid var(--border); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
+.data-table td { padding: 10px 12px; border: 1px solid var(--border); line-height: 1.4; vertical-align: top; }
+.data-table tr:hover td { background: #fafafa; }
+.tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; }
+.tag-m { background: #fce7f3; color: #9d174d; }
+.tag-a { background: #ede9fe; color: #5b21b6; }
+.green { color: var(--green); font-weight: 700; }
+.yellow { color: var(--orange); font-weight: 700; }
+.red { color: var(--red); font-weight: 700; }
+
+/* ===== WEEK GRID ===== */
+.week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 14px; }
+.day-col .day-name { text-align: center; font-size: 10px; font-weight: 700; color: var(--muted); background: var(--bg); border-radius: 4px; padding: 4px; margin-bottom: 5px; }
+.day-post { border-radius: 5px; padding: 4px 5px; font-size: 10px; font-weight: 600; margin-bottom: 3px; line-height: 1.3; text-align: center; }
+
+/* ===== DO/DONT ===== */
+.do-dont { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+.do-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 14px; }
+.dont-box { background: #fff1f2; border: 1px solid #fecdd3; border-radius: 10px; padding: 14px; }
+.box-title { font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+.do-box .box-title { color: #15803d; }
+.dont-box .box-title { color: #be123c; }
+.box-item { font-size: 12px; color: var(--muted); padding: 3px 0; line-height: 1.4; }
+
+/* ===== COLOR PALETTE ===== */
+.palette { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0 14px; }
+.swatch { width: 56px; height: 56px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.4); }
+
+/* ===== CHECKLIST ===== */
+.checklist { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.check-item { display: flex; align-items: flex-start; gap: 12px; padding: 10px 14px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; }
+.check-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+.check-text { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.check-text strong { color: var(--text); }
+
+/* ===== TOOL CARD ===== */
+.tool-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.tool-name { font-size: 15px; font-weight: 800; margin-bottom: 2px; }
+.tool-plan { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+.tool-use { font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 10px; }
+.tool-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.tool-tags span { display: inline-block; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 2px 7px; font-size: 10px; font-weight: 600; }
+
+/* ===== PRINT ===== */
+@media print {
+  body { font-size: 12px; background: #fff; }
+  .sidebar, .no-print { display: none !important; }
+  .main { margin-left: 0; padding: 20px; max-width: 100%; }
+  .section { display: block !important; page-break-before: always; }
+  .section:first-of-type { page-break-before: auto; }
+  .page-header { break-inside: avoid; }
+  .roadmap { grid-template-columns: repeat(3, 1fr); }
+  .grid2, .grid3, .grid4 { grid-template-columns: 1fr 1fr; }
+  .week-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); transition: transform .25s; }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; padding: 16px; }
+  .roadmap { grid-template-columns: repeat(2, 1fr); }
+  .grid2, .grid3, .grid4 { grid-template-columns: 1fr; }
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .week-grid { grid-template-columns: repeat(4, 1fr); }
+  .pillar { grid-template-columns: 36px 1fr; }
+  .pillar .pct-badge { display: none; }
+  .do-dont { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+<!-- ===== SIDEBAR ===== -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <h1>📈 Plano de Crescimento Instagram</h1>
+    <p>Menezes Costa Advogados · 2026</p>
+  </div>
+  <div class="sidebar-nav">
+    <div class="nav-section">Visão Geral</div>
+    <a class="nav-link active" onclick="showSection('roadmap')"><span class="icon">🗺️</span> Roadmap 6 Meses</a>
+    <div class="nav-section">Conteúdo</div>
+    <a class="nav-link" onclick="showSection('content')"><span class="icon">🎬</span> Pilares de Conteúdo</a>
+    <a class="nav-link" onclick="showSection('cadence')"><span class="icon">📅</span> Cadência e Horários</a>
+    <a class="nav-link" onclick="showSection('style')"><span class="icon">🎨</span> Estilo Visual e Tom</a>
+    <div class="nav-section">Métricas</div>
+    <a class="nav-link" onclick="showSection('kpis')"><span class="icon">📊</span> KPIs e Metas</a>
+    <div class="nav-section">Operacional</div>
+    <a class="nav-link" onclick="showSection('tools')"><span class="icon">🛠️</span> Ferramentas</a>
+    <a class="nav-link" onclick="showSection('weekly')"><span class="icon">✅</span> Checklist Semanal</a>
+  </div>
+  <div class="sidebar-footer">
+    <div>Gerado em Junho/2026</div>
+    <div style="margin-top:4px;">via Windsor MCP + Claude</div>
+    <button onclick="window.print()" style="margin-top:10px;width:100%;padding:7px;background:rgba(226,185,106,.2);color:var(--gold);border:1px solid rgba(226,185,106,.4);border-radius:6px;cursor:pointer;font-size:12px;font-weight:700;">🖨️ Imprimir / Salvar PDF</button>
+  </div>
+</nav>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="main">
+
+<!-- =============================== ROADMAP =============================== -->
+<section id="roadmap" class="section active">
+  <div class="page-header">
+    <div>
+      <div class="ph-title">🗺️ Roadmap de Crescimento — 6 Meses</div>
+      <div class="ph-sub">@menezescostaadvogados · @marcosrigony · Julho – Dezembro 2026</div>
+    </div>
+    <div class="ph-badges">
+      <span class="badge">6 meses</span>
+      <span class="badge">2 contas</span>
+      <span class="badge">Meta: 5.000 seg.</span>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="val" style="color:var(--pink)">1.805</div><div class="lbl">Seguidores atuais</div><div class="sub">@menezescosta</div></div>
+    <div class="kpi"><div class="val" style="color:var(--purple)">795</div><div class="lbl">Seguidores atuais</div><div class="sub">@marcosrigony</div></div>
+    <div class="kpi"><div class="val" style="color:var(--green)">5.000</div><div class="lbl">Meta por conta</div><div class="sub">Dezembro/26</div></div>
+    <div class="kpi"><div class="val" style="color:var(--orange)">+2.600</div><div class="lbl">Crescimento necessário</div><div class="sub">@marcosrigony (+316%)</div></div>
+  </div>
+
+  <div class="section-title">📆 Projeção mês a mês</div>
+  <div class="roadmap">
+    <div class="rm current">
+      <div class="rm-label">JUL/26</div>
+      <div class="rm-val" style="color:var(--pink)">2.400</div><div class="rm-sub">@menezescosta</div>
+      <div class="rm-val" style="color:var(--purple)">1.100</div><div class="rm-sub">@marcosrigony</div>
+      <span class="rm-chip chip-r">12 Reels</span>
+      <span class="rm-chip chip-s">25 Stories</span>
+      <span class="phase p1">Fase 1</span>
+    </div>
+    <div class="rm">
+      <div class="rm-label">AGO/26</div>
+      <div class="rm-val" style="color:var(--pink)">2.900</div><div class="rm-sub">@menezescosta</div>
+      <div class="rm-val" style="color:var(--purple)">1.450</div><div class="rm-sub">@marcosrigony</div>
+      <span class="rm-chip chip-r">13 Reels</span>
+      <span class="rm-chip chip-s">25 Stories</span>
+      <span class="phase p1">Fase 1</span>
+    </div>
+    <div class="rm">
+      <div class="rm-label">SET/26</div>
+      <div class="rm-val" style="color:var(--pink)">3.400</div><div class="rm-sub">@menezescosta</div>
+      <div class="rm-val" style="color:var(--purple)">1.900</div><div class="rm-sub">@marcosrigony</div>
+      <span class="rm-chip chip-r">13 Reels</span>
+      <span class="rm-chip chip-c">5 Carrosséis</span>
+      <span class="phase p2">Fase 2</span>
+    </div>
+    <div class="rm">
+      <div class="rm-label">OUT/26</div>
+      <div class="rm-val" style="color:var(--pink)">4.000</div><div class="rm-sub">@menezescosta</div>
+      <div class="rm-val" style="color:var(--purple)">2.500</div><div class="rm-sub">@marcosrigony</div>
+      <span class="rm-chip chip-r">14 Reels</span>
+      <span class="rm-chip chip-c">5 Carrosséis</span>
+      <span class="phase p2">Fase 2</span>
+    </div>
+    <div class="rm">
+      <div class="rm-label">NOV/26</div>
+      <div class="rm-val" style="color:var(--pink)">4.600</div><div class="rm-sub">@menezescosta</div>
+      <div class="rm-val" style="color:var(--purple)">3.300</div><div class="rm-sub">@marcosrigony</div>
+      <span class="rm-chip chip-r">15 Reels</span>
+      <span class="rm-chip chip-c">5 Carrosséis</span>
+      <span class="phase p3">Fase 3</span>
+    </div>
+    <div class="rm">
+      <div class="rm-label">DEZ/26</div>
+      <div class="rm-val" style="color:var(--green)">5.000+</div><div class="rm-sub">@menezescosta</div>
+      <div class="rm-val" style="color:var(--green)">5.000+</div><div class="rm-sub">@marcosrigony</div>
+      <span class="rm-chip chip-r">15 Reels</span>
+      <span class="rm-chip chip-c">6 Carrosséis</span>
+      <span class="phase p3">Fase 3</span>
+    </div>
+  </div>
+
+  <div class="grid3">
+    <div class="card t-blue">
+      <div class="card-icon">🏗️</div>
+      <div class="card-title">Fase 1 — Reconexão (Jul–Ago)</div>
+      <div class="card-item"><strong>Objetivo:</strong> retomar consistência após hiato, reativar algoritmo</div>
+      <div class="card-item"><strong>Foco:</strong> publicar sem falhar, 3×/semana mínimo</div>
+      <div class="card-item"><strong>Ação chave:</strong> auditoria de bio, destaques e feed</div>
+      <div class="card-item"><strong>Collab:</strong> 1 parceria/mês com profissional local</div>
+    </div>
+    <div class="card t-green">
+      <div class="card-icon">🚀</div>
+      <div class="card-title">Fase 2 — Aceleração (Set–Out)</div>
+      <div class="card-item"><strong>Objetivo:</strong> dobrar alcance com conteúdo viral</div>
+      <div class="card-item"><strong>Foco:</strong> trending topics jurídicos + séries temáticas</div>
+      <div class="card-item"><strong>Ação chave:</strong> série semanal "Direito da Semana"</div>
+      <div class="card-item"><strong>Collab:</strong> 2 parcerias/mês, cruzar audiências</div>
+    </div>
+    <div class="card t-orange">
+      <div class="card-icon">🏆</div>
+      <div class="card-title">Fase 3 — Consolidação (Nov–Dez)</div>
+      <div class="card-item"><strong>Objetivo:</strong> bater 5.000 e consolidar posição</div>
+      <div class="card-item"><strong>Foco:</strong> Lives, Q&A e conteúdo sazonal</div>
+      <div class="card-item"><strong>Ação chave:</strong> live mensal "Plantão Jurídico"</div>
+      <div class="card-item"><strong>Collab:</strong> 2–3 parcerias com maior audiência</div>
+    </div>
+  </div>
+
+  <div class="section-title">📈 Crescimento necessário por mês</div>
+  <div class="bar-row"><div class="bar-lbl">Jul — @menezescosta</div><div class="bar-track"><div class="bar-fill" style="width:45%;background:var(--pink)">+595 seg.</div></div><div class="bar-val">~20/dia</div></div>
+  <div class="bar-row"><div class="bar-lbl">Jul — @marcosrigony</div><div class="bar-track"><div class="bar-fill" style="width:25%;background:var(--purple)">+305 seg.</div></div><div class="bar-val">~10/dia</div></div>
+  <div class="bar-row"><div class="bar-lbl">Ago — @menezescosta</div><div class="bar-track"><div class="bar-fill" style="width:38%;background:var(--pink)">+500 seg.</div></div><div class="bar-val">~17/dia</div></div>
+  <div class="bar-row"><div class="bar-lbl">Ago — @marcosrigony</div><div class="bar-track"><div class="bar-fill" style="width:27%;background:var(--purple)">+350 seg.</div></div><div class="bar-val">~12/dia</div></div>
+  <div class="bar-row"><div class="bar-lbl">Dez — @menezescosta</div><div class="bar-track"><div class="bar-fill" style="width:31%;background:var(--pink)">+400 seg.</div></div><div class="bar-val">~13/dia</div></div>
+  <div class="bar-row"><div class="bar-lbl">Dez — @marcosrigony</div><div class="bar-track"><div class="bar-fill" style="width:65%;background:var(--purple)">+850 seg.</div></div><div class="bar-val">~28/dia</div></div>
+
+  <div class="alert gold" style="margin-top:20px;">
+    <div class="alert-title">💡 Fator chave: sinergia entre as duas contas</div>
+    <p>Publicar o mesmo Reel jurídico forte nas duas contas no mesmo dia maximiza o alcance total sem custo extra de produção. <strong>@menezescostaadvogados</strong> gera alcance institucional; <strong>@marcosrigony</strong> humaniza a marca. Juntos, criam um funil de captação de clientes pelo WhatsApp.</p>
+  </div>
+</section>
+
+<!-- =============================== CONTEÚDO =============================== -->
+<section id="content" class="section">
+  <div class="page-header">
+    <div><div class="ph-title">🎬 Pilares de Conteúdo</div><div class="ph-sub">O que postar, para quem, e por quê</div></div>
+  </div>
+
+  <div class="alert purple">
+    <div class="alert-title">🎯 Regra de ouro do conteúdo jurídico no Instagram</div>
+    <p><strong>1 dúvida universal + resposta clara em ≤90 segundos + CTA de compartilhamento.</strong> Evitar juridiquês. Falar como se estivesse explicando para um familiar. O post histórico de maior engajamento da conta (@menezescosta, jan/25: 199 eng, 2.988 reach) seguiu exatamente essa fórmula.</p>
+  </div>
+
+  <div class="section-title">📌 Pilares — @menezescostaadvogados</div>
+
+  <div class="pillar">
+    <div class="pillar-num" style="background:#fce7f3;color:#9d174d;">1</div>
+    <div>
+      <div class="pillar-title">⚖️ Direito do Consumidor</div>
+      <div class="pillar-desc">Produto com defeito, golpe em aplicativo, cancelamento de serviço, cobrança indevida. Maior engajamento histórico da conta.</div>
+      <div class="pillar-ex">Ex: "Comprei online e não recebi. O que fazer?" · "Me cobraram duas vezes. Tenho direito à devolução em dobro?"</div>
+    </div>
+    <span class="pct-badge" style="background:#fce7f3;color:#9d174d;">30% do feed</span>
+  </div>
+
+  <div class="pillar">
+    <div class="pillar-num" style="background:#dbeafe;color:#1e40af;">2</div>
+    <div>
+      <div class="pillar-title">👷 Direito Trabalhista</div>
+      <div class="pillar-desc">CLT na prática: demissão, férias, horas extras, trabalho informal, FGTS. Audiência de 25–44 anos é majoritariamente empregada.</div>
+      <div class="pillar-ex">Ex: "Fui demitido sem justa causa. Tenho direito a quê?" · "Podem me demitir durante a licença médica?"</div>
+    </div>
+    <span class="pct-badge" style="background:#dbeafe;color:#1e40af;">25% do feed</span>
+  </div>
+
+  <div class="pillar">
+    <div class="pillar-num" style="background:#d1fae5;color:#065f46;">3</div>
+    <div>
+      <div class="pillar-title">👨‍👩‍👧 Direito de Família e Herança</div>
+      <div class="pillar-desc">Divórcio, pensão, guarda, herança, inventário. Ressoa com mulheres 25–44 anos (36% da audiência da conta).</div>
+      <div class="pillar-ex">Ex: "Sou obrigado a pagar dívidas dos meus pais?" · "Como funciona a divisão de bens no divórcio?"</div>
+    </div>
+    <span class="pct-badge" style="background:#d1fae5;color:#065f46;">20% do feed</span>
+  </div>
+
+  <div class="pillar">
+    <div class="pillar-num" style="background:#fef3c7;color:#92400e;">4</div>
+    <div>
+      <div class="pillar-title">📰 Trending Topic + Ângulo Jurídico</div>
+      <div class="pillar-desc">Caso viral da semana interpretado pela ótica do direito. Alto potencial de compartilhamento. Postar em até 48h do pico do assunto.</div>
+      <div class="pillar-ex">Ex: separações de celebridades, decisões do STF, novas leis que viralizaram nas redes</div>
+    </div>
+    <span class="pct-badge" style="background:#fef3c7;color:#92400e;">15% do feed</span>
+  </div>
+
+  <div class="pillar">
+    <div class="pillar-num" style="background:#ede9fe;color:#5b21b6;">5</div>
+    <div>
+      <div class="pillar-title">🤝 Humanização e Bastidores</div>
+      <div class="pillar-desc">Equipe, escritório, conquistas, depoimentos com autorização. Humaniza a marca e diferencia do concorrente.</div>
+      <div class="pillar-ex">Ex: novo colaborador, aniversário do escritório, conquista de caso (sem identificar cliente)</div>
+    </div>
+    <span class="pct-badge" style="background:#ede9fe;color:#5b21b6;">10% do feed</span>
+  </div>
+
+  <div class="section-title">📌 Mix adicional — @marcosrigony (perfil pessoal)</div>
+  <div class="grid2">
+    <div class="card t-purple">
+      <div class="card-icon">⚖️</div>
+      <div class="card-title">Advogado com Rosto (50%)</div>
+      <div class="card-item">Reels jurídicos com o Marcos em câmera — autoridade + confiança pessoal</div>
+      <div class="card-item">Responder dúvidas enviadas nos Stories com mini-reel</div>
+      <div class="card-item">Opinião pessoal sobre caso jurídico da semana</div>
+    </div>
+    <div class="card t-pink">
+      <div class="card-icon">❤️</div>
+      <div class="card-title">Vida Pessoal e Família (30%)</div>
+      <div class="card-item">Datas comemorativas — historicamente alto engajamento</div>
+      <div class="card-item">Bastidores da vida de advogado — humaniza a profissão</div>
+      <div class="card-item">Cruzar com o escritório: "um dia na Menezes Costa"</div>
+    </div>
+  </div>
+
+  <div class="section-title">🎬 Estrutura de um Reel jurídico de sucesso</div>
+  <div class="checklist">
+    <div class="check-item"><div class="check-icon">1️⃣</div><div class="check-text"><strong>0–3s — HOOK:</strong> texto grande na tela + pergunta provocativa em voz alta. Ex: "VOCÊ PODE PERDER SEU EMPREGO POR ISSO 🚨"</div></div>
+    <div class="check-item"><div class="check-icon">2️⃣</div><div class="check-text"><strong>3–15s — PROBLEMA:</strong> contextualiza a situação cotidiana. "Muita gente não sabe, mas se você fizer X, a empresa pode..."</div></div>
+    <div class="check-item"><div class="check-icon">3️⃣</div><div class="check-text"><strong>15–60s — RESPOSTA:</strong> explica o direito em linguagem simples com bullet points na tela. Máximo 3 pontos por vídeo.</div></div>
+    <div class="check-item"><div class="check-icon">4️⃣</div><div class="check-text"><strong>60–75s — CTA:</strong> "Salva + compartilha. Dúvidas? Me manda mensagem ou acesse o WhatsApp na bio."</div></div>
+    <div class="check-item"><div class="check-icon">5️⃣</div><div class="check-text"><strong>Thumbnail:</strong> rosto visível + texto principal em destaque. Evitar foto genérica de martelo de juiz.</div></div>
+  </div>
+</section>
+
+<!-- =============================== CADÊNCIA =============================== -->
+<section id="cadence" class="section">
+  <div class="page-header">
+    <div><div class="ph-title">📅 Cadência e Horários de Publicação</div><div class="ph-sub">Quando e com que frequência postar</div></div>
+  </div>
+
+  <div class="alert green">
+    <div class="alert-title">✅ Princípio fundamental</div>
+    <p>Consistência supera volume. É melhor postar 3× por semana toda semana do que 7× numa semana e sumir. O algoritmo prioriza contas com ritmo regular cujos seguidores interagem logo após a publicação.</p>
+  </div>
+
+  <div class="section-title">📋 Cadência mínima, ideal e máxima por formato</div>
+  <table class="data-table">
+    <thead><tr><th>Formato</th><th>Conta</th><th style="color:var(--green)">Mínimo/mês</th><th style="color:var(--pink)">Ideal/mês</th><th style="color:var(--purple)">Máximo/mês</th><th>Observação</th></tr></thead>
+    <tbody>
+      <tr><td>🎬 Reels</td><td><span class="tag tag-m">@menezescosta</span></td><td class="green">10</td><td style="color:var(--pink);font-weight:700">13</td><td style="color:var(--purple);font-weight:700">16</td><td>3–4×/semana. Não ultrapassar para não saturar</td></tr>
+      <tr><td>🎬 Reels</td><td><span class="tag tag-a">@marcosrigony</span></td><td class="green">8</td><td style="color:var(--pink);font-weight:700">12</td><td style="color:var(--purple);font-weight:700">15</td><td>2–3×/semana. Priorizar qualidade</td></tr>
+      <tr><td>📊 Carrosséis</td><td><span class="tag tag-m">@menezescosta</span></td><td class="green">3</td><td style="color:var(--pink);font-weight:700">5</td><td style="color:var(--purple);font-weight:700">8</td><td>Alto save rate — favorece alcance orgânico</td></tr>
+      <tr><td>📊 Carrosséis</td><td><span class="tag tag-a">@marcosrigony</span></td><td class="green">2</td><td style="color:var(--pink);font-weight:700">4</td><td style="color:var(--purple);font-weight:700">6</td><td>1×/semana. Conteúdo de lista funciona bem</td></tr>
+      <tr><td>⏱️ Stories</td><td><span class="tag tag-m">@menezescosta</span></td><td class="green">15</td><td style="color:var(--pink);font-weight:700">25</td><td style="color:var(--purple);font-weight:700">35</td><td>5–7/semana. Mantém presença no topo do feed</td></tr>
+      <tr><td>⏱️ Stories</td><td><span class="tag tag-a">@marcosrigony</span></td><td class="green">10</td><td style="color:var(--pink);font-weight:700">20</td><td style="color:var(--purple);font-weight:700">28</td><td>4–5/semana. Bastidores + dúvidas respondidas</td></tr>
+      <tr><td>🖼️ Imagem</td><td><span class="tag tag-m">@menezescosta</span></td><td class="green">2</td><td style="color:var(--pink);font-weight:700">3</td><td style="color:var(--purple);font-weight:700">4</td><td>Datas comemorativas e conquistas</td></tr>
+      <tr><td>📡 Lives</td><td>Ambas</td><td class="green">0</td><td style="color:var(--pink);font-weight:700">1</td><td style="color:var(--purple);font-weight:700">2</td><td>A partir de Nov/26. "Plantão Jurídico" mensal</td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-title">🗓️ Grade semanal típica — @menezescostaadvogados</div>
+  <div class="week-grid">
+    <div class="day-col"><div class="day-name">SEG</div><div class="day-post chip-r">🎬 Reel Trabalhista</div><div class="day-post chip-s">📱 Story enquete</div></div>
+    <div class="day-col"><div class="day-name">TER</div><div class="day-post chip-s">📱 Story bastidor</div></div>
+    <div class="day-col"><div class="day-name">QUA</div><div class="day-post chip-c">📊 Carrossel lista</div><div class="day-post chip-s">📱 Story repost</div></div>
+    <div class="day-col"><div class="day-name">QUI</div><div class="day-post chip-r">🎬 Reel Consumidor</div><div class="day-post chip-s">📱 Story dúvida</div></div>
+    <div class="day-col"><div class="day-name">SEX</div><div class="day-post chip-r">🎬 Reel Trending</div><div class="day-post chip-s">📱 Story CTA Zap</div></div>
+    <div class="day-col"><div class="day-name">SÁB</div><div class="day-post chip-s">📱 Story leve</div></div>
+    <div class="day-col"><div class="day-name">DOM</div><div class="day-post chip-s">📱 Story prévia</div></div>
+  </div>
+
+  <div class="section-title">⏰ Melhores horários (audiência brasileira 35–44 anos)</div>
+  <div class="bar-row"><div class="bar-lbl">Seg–Sex 12h–13h</div><div class="bar-track"><div class="bar-fill" style="width:95%;background:var(--pink)">Pausa do almoço</div></div><div class="bar-val">⭐⭐⭐⭐⭐</div></div>
+  <div class="bar-row"><div class="bar-lbl">Seg–Sex 19h–21h</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--pink)">Fim do dia — melhor janela</div></div><div class="bar-val">⭐⭐⭐⭐⭐</div></div>
+  <div class="bar-row"><div class="bar-lbl">Sáb 9h–11h</div><div class="bar-track"><div class="bar-fill" style="width:70%;background:var(--purple)">Manhã de sábado</div></div><div class="bar-val">⭐⭐⭐⭐</div></div>
+  <div class="bar-row"><div class="bar-lbl">Dom 20h–22h</div><div class="bar-track"><div class="bar-fill" style="width:60%;background:var(--purple)">Noite de domingo</div></div><div class="bar-val">⭐⭐⭐</div></div>
+  <div class="bar-row"><div class="bar-lbl">Seg–Sex 7h–8h</div><div class="bar-track"><div class="bar-fill" style="width:45%;background:var(--faint)">Manhã cedo</div></div><div class="bar-val">⭐⭐</div></div>
+</section>
+
+<!-- =============================== ESTILO =============================== -->
+<section id="style" class="section">
+  <div class="page-header">
+    <div><div class="ph-title">🎨 Estilo Visual e Tom de Voz</div><div class="ph-sub">Identidade visual e linguagem das contas</div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card t-pink">
+      <div class="card-title">🎨 Paleta — @menezescostaadvogados</div>
+      <div class="palette">
+        <div class="swatch" style="background:#1a1a2e;">Azul Noite<br>#1A1A2E</div>
+        <div class="swatch" style="background:#16213e;">Azul Escuro<br>#16213E</div>
+        <div class="swatch" style="background:#e2b96a;">Dourado<br>#E2B96A</div>
+        <div class="swatch" style="background:#e1306c;">Destaque<br>#E1306C</div>
+        <div class="swatch" style="background:#fff;color:#1a1a2e;border:1px solid #e2e8f0;text-shadow:none;">Branco<br>#FFFFFF</div>
+      </div>
+      <div style="font-size:12px;color:var(--muted);">Fundo escuro (autoridade) + dourado (tradição jurídica) + vermelho apenas em CTAs.</div>
+    </div>
+    <div class="card t-purple">
+      <div class="card-title">🎨 Paleta — @marcosrigony</div>
+      <div class="palette">
+        <div class="swatch" style="background:#2d3748;">Grafite<br>#2D3748</div>
+        <div class="swatch" style="background:#833ab4;">Roxo<br>#833AB4</div>
+        <div class="swatch" style="background:#e2b96a;">Dourado<br>#E2B96A</div>
+        <div class="swatch" style="background:#e1306c;">Acento<br>#E1306C</div>
+        <div class="swatch" style="background:#f7f7f7;color:#1a1a2e;border:1px solid #e2e8f0;text-shadow:none;">Off White<br>#F7F7F7</div>
+      </div>
+      <div style="font-size:12px;color:var(--muted);">Tom mais humano e acessível. O roxo diferencia do escritório.</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px;">
+    <div class="card-title">✍️ Tom de Voz</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+      <span style="background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:5px 14px;font-size:12px;font-weight:600;">👔 Profissional</span>
+      <span style="background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:5px 14px;font-size:12px;font-weight:600;">💬 Acessível</span>
+      <span style="background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:5px 14px;font-size:12px;font-weight:600;">🤝 Empático</span>
+      <span style="background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:5px 14px;font-size:12px;font-weight:600;">⚡ Direto</span>
+      <span style="background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:5px 14px;font-size:12px;font-weight:600;">📚 Educativo</span>
+      <span style="background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:5px 14px;font-size:12px;font-weight:600;">🏠 Local (Acaraú/CE)</span>
+    </div>
+    <div style="font-size:12px;color:var(--muted);line-height:1.7;">
+      <strong>Abertura:</strong> Pergunta ou afirmação provocativa que gera "não sabia disso" — "Você pode ser demitido durante a licença médica?"<br>
+      <strong>Desenvolvimento:</strong> Resposta direta → contexto legal resumido → exemplo prático do cotidiano.<br>
+      <strong>Encerramento:</strong> CTA duplo — "Salva esse vídeo para quando precisar" + "Compartilha com quem pode se beneficiar".
+    </div>
+  </div>
+
+  <div class="do-dont">
+    <div class="do-box">
+      <div class="box-title">✅ FAZER</div>
+      <div class="box-item">✔ Aparecer no vídeo (rosto cria conexão)</div>
+      <div class="box-item">✔ Texto na tela para quem assiste sem som</div>
+      <div class="box-item">✔ Usar linguagem do cotidiano simples</div>
+      <div class="box-item">✔ Citar casos reais (sem identificar clientes)</div>
+      <div class="box-item">✔ Responder comentários nas primeiras 2h</div>
+      <div class="box-item">✔ Usar 3–5 hashtags relevantes (não 30)</div>
+      <div class="box-item">✔ Thumbnail clicável com texto grande</div>
+      <div class="box-item">✔ Música de fundo instrumental (sem letra)</div>
+    </div>
+    <div class="dont-box">
+      <div class="box-title">❌ NÃO FAZER</div>
+      <div class="box-item">✗ Usar juridiquês ("nos termos do §3º...")</div>
+      <div class="box-item">✗ Reels de mais de 2 minutos inicialmente</div>
+      <div class="box-item">✗ Postar sem legenda ou CTA</div>
+      <div class="box-item">✗ Fundo genérico sem identidade visual</div>
+      <div class="box-item">✗ Conteúdo político ou polarizador</div>
+      <div class="box-item">✗ Ficar sem postar mais de 5 dias seguidos</div>
+      <div class="box-item">✗ Copiar conteúdo de outros sem adaptar</div>
+      <div class="box-item">✗ Publicar só quando "tiver tempo"</div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== KPIs =============================== -->
+<section id="kpis" class="section">
+  <div class="page-header">
+    <div><div class="ph-title">📊 KPIs e Métricas de Sucesso</div><div class="ph-sub">O que medir, com que frequência e o que fazer com os dados</div></div>
+  </div>
+
+  <div class="alert blue">
+    <div class="alert-title">📊 Princípio de medição</div>
+    <p>Revisar os KPIs toda <strong>segunda-feira de manhã</strong>, analisando a semana anterior. Ajustar o conteúdo da semana seguinte com base nos números. O que não é medido não pode ser melhorado.</p>
+  </div>
+
+  <div class="section-title">📈 KPIs Primários — Crescimento</div>
+  <table class="data-table">
+    <thead><tr><th>KPI</th><th>Fórmula</th><th>Meta Verde ✅</th><th>Alerta 🟡</th><th>Crítico 🔴</th><th>Frequência</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Crescimento de seguidores</strong></td><td style="font-size:11px;">(novos – perdidos) / mês</td><td class="green">+400+/mês</td><td class="yellow">+200–399</td><td class="red">&lt;200/mês</td><td>Semanal</td></tr>
+      <tr><td><strong>Taxa de engajamento (Reels)</strong></td><td style="font-size:11px;">(likes+coment+saves+shares) / seg × 100</td><td class="green">&gt;5%</td><td class="yellow">2–5%</td><td class="red">&lt;2%</td><td>Por post</td></tr>
+      <tr><td><strong>Reach médio por Reel</strong></td><td style="font-size:11px;">soma dos reach / nº de reels</td><td class="green">&gt;1.500</td><td class="yellow">700–1.499</td><td class="red">&lt;700</td><td>Semanal</td></tr>
+      <tr><td><strong>Taxa de saves</strong></td><td style="font-size:11px;">saves / alcance × 100</td><td class="green">&gt;3%</td><td class="yellow">1–3%</td><td class="red">&lt;1%</td><td>Por post</td></tr>
+      <tr><td><strong>Taxa de compartilhamentos</strong></td><td style="font-size:11px;">shares / alcance × 100</td><td class="green">&gt;2%</td><td class="yellow">0.5–2%</td><td class="red">&lt;0.5%</td><td>Por post</td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-title">📲 KPIs Secundários — Conversão e Audiência</div>
+  <table class="data-table">
+    <thead><tr><th>KPI</th><th>Fórmula</th><th>Meta Verde ✅</th><th>Alerta 🟡</th><th>Frequência</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Cliques no link da bio (WhatsApp)</strong></td><td style="font-size:11px;">cliques no link / visitas ao perfil × 100</td><td class="green">&gt;5%</td><td class="yellow">2–5%</td><td>Semanal</td></tr>
+      <tr><td><strong>Visualizações dos Stories</strong></td><td style="font-size:11px;">views médios / seguidores × 100</td><td class="green">&gt;15%</td><td class="yellow">8–15%</td><td>Semanal</td></tr>
+      <tr><td><strong>Taxa de retenção dos Reels</strong></td><td style="font-size:11px;">tempo médio assistido / duração total × 100</td><td class="green">&gt;50%</td><td class="yellow">30–50%</td><td>Por post</td></tr>
+      <tr><td><strong>Novos seguidores via Reel</strong></td><td style="font-size:11px;">seguidores ganhos por post específico</td><td class="green">&gt;30/post</td><td class="yellow">10–29</td><td>Por post</td></tr>
+      <tr><td><strong>Respostas na caixinha de Stories</strong></td><td style="font-size:11px;">nº de respostas recebidas/semana</td><td class="green">&gt;10/sem</td><td class="yellow">3–10</td><td>Semanal</td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-title">🏆 Dashboard semanal — o que revisar toda segunda-feira</div>
+  <div class="grid2">
+    <div class="checklist">
+      <div class="check-item"><div class="check-icon">📊</div><div class="check-text"><strong>Qual Reel performou melhor?</strong> Analise tema, horário, duração e thumbnail. Replique o que funcionou.</div></div>
+      <div class="check-item"><div class="check-icon">👥</div><div class="check-text"><strong>Quantos seguidores novos?</strong> Se abaixo da meta, aumentar frequência de Reels nessa semana.</div></div>
+      <div class="check-item"><div class="check-icon">💾</div><div class="check-text"><strong>Qual conteúdo teve mais saves?</strong> Conteúdo salvo = alta relevância. Criar variação desse tema.</div></div>
+    </div>
+    <div class="checklist">
+      <div class="check-item"><div class="check-icon">💬</div><div class="check-text"><strong>Comentários respondidos?</strong> Responder 100% nas primeiras 24h. Dobra o engajamento futuro.</div></div>
+      <div class="check-item"><div class="check-icon">📱</div><div class="check-text"><strong>Stories assistidos?</strong> Se abaixo de 8%, variar formato — mais enquetes, menos textos estáticos.</div></div>
+      <div class="check-item"><div class="check-icon">🎯</div><div class="check-text"><strong>Trending topics da semana?</strong> 1 assunto jurídico em alta para criar Reel reativo ainda nessa semana.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== FERRAMENTAS =============================== -->
+<section id="tools" class="section">
+  <div class="page-header">
+    <div><div class="ph-title">🛠️ Ferramentas e Plataformas</div><div class="ph-sub">Stack recomendado para criar, agendar e medir</div></div>
+  </div>
+
+  <div class="section-title">🎬 Criação de Conteúdo</div>
+  <div class="grid2">
+    <div class="tool-card">
+      <div class="tool-name">🎨 Canva Pro</div>
+      <div class="tool-plan">R$ 54/mês · canva.com — RECOMENDADO</div>
+      <div class="tool-use">Design de carrosséis, thumbnails de Reels, Stories animados. Criar biblioteca de templates com identidade visual das contas. Brand Kit centraliza cores e fontes.</div>
+      <div class="tool-tags"><span>Templates prontos</span><span>Brand Kit</span><span>Animações Stories</span><span>Multi-formato</span></div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">✂️ CapCut</div>
+      <div class="tool-plan">Gratuito · capcut.com</div>
+      <div class="tool-use">Edição de Reels no celular. Legendas automáticas, efeitos de texto, transições, músicas. Líder no Brasil para criação de Reels rápidos e profissionais.</div>
+      <div class="tool-tags"><span>Legendas automáticas</span><span>Efeitos virais</span><span>Mobile</span><span>Templates trending</span></div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">🤖 Claude AI</div>
+      <div class="tool-plan">R$ 100–200/mês · claude.ai</div>
+      <div class="tool-use">Geração de roteiros para Reels, legendas otimizadas, ideias de conteúdo, adaptação de temas jurídicos para linguagem acessível, criação de calendário editorial mensal.</div>
+      <div class="tool-tags"><span>Roteiros de Reels</span><span>Legendas otimizadas</span><span>Pautas</span><span>Calendário editorial</span></div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">🎙️ Teleprompter App</div>
+      <div class="tool-plan">Gratuito / R$ 20/mês · PromptSmart</div>
+      <div class="tool-use">Leitura de roteiro durante gravação sem perder o olhar para câmera. Essencial para quem está começando a gravar Reels sozinho com consistência.</div>
+      <div class="tool-tags"><span>Fala fluida</span><span>Controle velocidade</span><span>Mobile</span></div>
+    </div>
+  </div>
+
+  <div class="section-title">📅 Agendamento e Gestão</div>
+  <div class="grid2">
+    <div class="tool-card">
+      <div class="tool-name">📱 Meta Business Suite</div>
+      <div class="tool-plan">Gratuito · business.facebook.com — OBRIGATÓRIO</div>
+      <div class="tool-use">Agendar posts e Stories para ambas as contas. Insights de alcance, engajamento e crescimento. Gerenciar comentários de um lugar só.</div>
+      <div class="tool-tags"><span>Gratuito</span><span>Agendamento</span><span>Insights</span><span>Multi-conta</span></div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">📊 Metricool</div>
+      <div class="tool-plan">Gratuito até 2 contas · metricool.com</div>
+      <div class="tool-use">Dashboard unificado, relatórios de crescimento, análise de concorrentes, acompanhamento de KPIs. Versão gratuita cobre as necessidades básicas das duas contas.</div>
+      <div class="tool-tags"><span>Dashboard unificado</span><span>Análise concorrentes</span><span>Relatórios</span><span>Gratuito</span></div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">🔗 Beacons.ai</div>
+      <div class="tool-plan">Gratuito · beacons.ai</div>
+      <div class="tool-use">Link único na bio centralizando WhatsApp do escritório, site e outras redes. Permite rastrear cliques por fonte. Design mais bonito que o Linktree.</div>
+      <div class="tool-tags"><span>Link único</span><span>Analytics</span><span>WhatsApp integrado</span></div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">📰 Google Alertas</div>
+      <div class="tool-plan">Gratuito · google.com/alerts</div>
+      <div class="tool-use">Configurar alertas para: "direito do consumidor", "direito trabalhista", "STJ decisão", "nova lei 2026". E-mail diário com notícias para criar conteúdo reativo.</div>
+      <div class="tool-tags"><span>Alertas diários</span><span>Trending jurídico</span><span>Gratuito</span></div>
+    </div>
+  </div>
+
+  <div class="alert orange">
+    <div class="alert-title">💡 Stack mínimo para começar hoje (custo ~R$ 54/mês)</div>
+    <p><strong>Gratuito:</strong> Meta Business Suite + CapCut + Metricool + Google Alertas + Beacons.ai<br>
+    <strong>Investimento recomendado:</strong> Canva Pro (R$ 54/mês) — único custo inicial necessário para profissionalizar o visual das duas contas imediatamente.</p>
+  </div>
+</section>
+
+<!-- =============================== CHECKLIST =============================== -->
+<section id="weekly" class="section">
+  <div class="page-header">
+    <div><div class="ph-title">✅ Checklist Operacional Semanal</div><div class="ph-sub">Rotina de segunda-feira para manter o plano no trilho</div></div>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <div class="section-title">📋 Segunda-feira — Revisão da semana passada</div>
+      <div class="checklist">
+        <div class="check-item"><div class="check-icon">📊</div><div class="check-text"><strong>Verificar crescimento de seguidores</strong> — comparar com meta mensal. Estou no ritmo?</div></div>
+        <div class="check-item"><div class="check-icon">🏆</div><div class="check-text"><strong>Identificar o Reel com melhor performance</strong> — qual tema, horário e formato funcionou?</div></div>
+        <div class="check-item"><div class="check-icon">💾</div><div class="check-text"><strong>Verificar saves e shares</strong> — conteúdo salvo indica alta relevância. Replicar o tema.</div></div>
+        <div class="check-item"><div class="check-icon">💬</div><div class="check-text"><strong>Responder comentários pendentes</strong> — responder 100% dos comentários da semana.</div></div>
+        <div class="check-item"><div class="check-icon">📱</div><div class="check-text"><strong>Revisar métricas dos Stories</strong> — se abaixo de 8%, variar formatos (mais enquetes).</div></div>
+      </div>
+
+      <div class="section-title">🗓️ Segunda-feira — Planejamento da semana</div>
+      <div class="checklist">
+        <div class="check-item"><div class="check-icon">📰</div><div class="check-text"><strong>Verificar Google Alertas</strong> — há algum trending topic jurídico para criar conteúdo reativo esta semana?</div></div>
+        <div class="check-item"><div class="check-icon">🎬</div><div class="check-text"><strong>Confirmar 3 Reels da semana</strong> — temas definidos, roteiros prontos ou esboçados?</div></div>
+        <div class="check-item"><div class="check-icon">📅</div><div class="check-text"><strong>Verificar datas comemorativas</strong> — há alguma data relevante esta semana para criar conteúdo temático?</div></div>
+        <div class="check-item"><div class="check-icon">⏱️</div><div class="check-text"><strong>Agendar no Meta Business Suite</strong> — agendar posts dos dias 1, 3 e 5 com antecedência.</div></div>
+        <div class="check-item"><div class="check-icon">📱</div><div class="check-text"><strong>Planejar Stories da semana</strong> — pelo menos 1 enquete, 1 bastidor, 1 repost de feed.</div></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title">🎬 Antes de gravar cada Reel</div>
+      <div class="checklist">
+        <div class="check-item"><div class="check-icon">✍️</div><div class="check-text"><strong>Roteiro escrito</strong> — hook (0–3s) + problema + resposta + CTA. Máximo 1 página.</div></div>
+        <div class="check-item"><div class="check-icon">💡</div><div class="check-text"><strong>Iluminação adequada</strong> — luz natural ou ring light. Evitar sombras no rosto.</div></div>
+        <div class="check-item"><div class="check-icon">🎵</div><div class="check-text"><strong>Áudio em tendência selecionado</strong> — verificar na aba de Reels do Instagram qual áudio está viral.</div></div>
+        <div class="check-item"><div class="check-icon">🖼️</div><div class="check-text"><strong>Thumbnail criada no Canva</strong> — rosto visível + texto em destaque + cores da marca.</div></div>
+        <div class="check-item"><div class="check-icon">📝</div><div class="check-text"><strong>Legenda escrita</strong> — incluir palavra-chave, emojis, CTA e 3–5 hashtags relevantes.</div></div>
+      </div>
+
+      <div class="section-title">📈 Mensal — Revisão estratégica</div>
+      <div class="checklist">
+        <div class="check-item"><div class="check-icon">🎯</div><div class="check-text"><strong>Comparar meta vs. realidade</strong> — estou no ritmo para os 5.000 em dezembro?</div></div>
+        <div class="check-item"><div class="check-icon">🏆</div><div class="check-text"><strong>Top 3 posts do mês</strong> — o que os une? Replicar padrão no próximo mês.</div></div>
+        <div class="check-item"><div class="check-icon">🤝</div><div class="check-text"><strong>Collab do mês realizado?</strong> — parceria com profissional local (médico, contador, psicólogo).</div></div>
+        <div class="check-item"><div class="check-icon">🔄</div><div class="check-text"><strong>Ajustar mix de conteúdo</strong> — algum pilar está performando muito acima/abaixo? Rebalancear.</div></div>
+        <div class="check-item"><div class="check-icon">📊</div><div class="check-text"><strong>Relatório no Metricool</strong> — exportar e salvar para comparar evolução mês a mês.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert green" style="margin-top:8px;">
+    <div class="alert-title">🎯 Resumo executivo — Os 5 fatores críticos de sucesso</div>
+    <p>
+      <strong>1. Nunca ficar mais de 5 dias sem postar</strong> — o hiato de 2024/25 destruiu o momentum. Consistência é inegociável.<br>
+      <strong>2. Fórmula validada pelos dados:</strong> "1 dúvida urgente + resposta clara em ≤90s + CTA duplo".<br>
+      <strong>3. Reels são 2,3× mais eficientes</strong> que imagens — devem representar 65–70% do feed.<br>
+      <strong>4. Sinergia entre as contas:</strong> mesmo Reel forte nas duas contas no mesmo dia = alcance dobrado sem custo extra.<br>
+      <strong>5. Stack de R$ 54/mês</strong> (Canva Pro) é suficiente para profissionalizar ambas as contas imediatamente.
+    </p>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelector('[onclick="showSection(\''+id+'\')"]').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+// Mark active on load
+document.querySelector('[onclick="showSection(\'roadmap\')"]').classList.add('active');
+</script>
+</body>
+</html>
